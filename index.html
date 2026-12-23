@@ -478,7 +478,7 @@ const screen=()=>el('div',{style:'position:fixed;inset:0;z-index:9;background:#1
 const machineId=store.get('machineId')||(()=>{const v='LM-'+b64(crypto.getRandomValues(new Uint8Array(9))).toUpperCase();store.set('machineId',v);return v})();
 async function checkKey(key,lock){
   try{
-    const parts=String(key).trim().replace(/\\s+/g,'').split('.');
+    const parts=String(key).trim().replace(/\s+/g,'').split('.');
     if(parts.length!==2||!parts[0]||!parts[1])return 'Invalid key format. Copy the complete key sent by the admin.';
     const [p,s]=parts;
     const pub=await crypto.subtle.importKey('jwk',lock.pub,EC,false,['verify']);
@@ -513,7 +513,7 @@ function lockApp(){
   b.onclick=async()=>{
     const v=i.value.trim();if(!v){msg.textContent='Please paste your license key.';return}
     if(!window.crypto?.subtle){msg.textContent='Please open this app from its HTTPS link.';return}
-    const d=load();const lock=LOCK_DATA|| (d?.pub?{pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]}:null);
+    const d=load();const lock=LOCK_DATA?{pub:LOCK_DATA.pub,off:Array.isArray(LOCK_DATA.off)?LOCK_DATA.off:[]}:(d?.pub?{pub:d.pub,off:[...(d.users||[]).filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]}:null);
     if(!lock){msg.textContent='License service is not configured. Contact the admin on Telegram.';return}
     b.disabled=true;b.textContent='Checking…';
     const bad=await checkKey(v,lock);b.disabled=false;b.textContent='✓  Activate';
@@ -586,14 +586,14 @@ function panel(m,d){
   el('h3',{textContent:'User license keys'},m);
   const name=el('input',{placeholder:'User name'},m);
   const targetMachine=el('input',{placeholder:'PASTE USER MACHINE ID here (from their app)'},m);
-  el('p',{textContent:'Workflow: user sends you their Machine ID → paste it here → Create key → copy the generated key → send it back to that user.',style:'color:#9bc8ff;font-size:13px;line-height:1.5'},m);
+  el('p',{textContent:'Workflow: publish the locked User App first. The user opens that exact app and sends you the Machine ID shown there. Paste that ID here → Create key → copy the complete key → send it back to the same user.',style:'color:#9bc8ff;font-size:13px;line-height:1.5'},m);
   const days=el('select',{},m);[['30 days',30],['90 days',90],['1 year',365],['No end date',0]].forEach(([t,v])=>el('option',{textContent:t,value:v},days));
   const list=el('div');
   const show=()=>{list.innerHTML='';d.users.forEach(u=>{const c=el('div',{style:'border:1px solid #35546e;border-radius:8px;padding:8px;margin-top:8px'},list);
     el('div',{textContent:`${u.name} — ${u.off?'⛔ Off':u.exp&&Date.now()>u.exp?'⌛ Expired':'✅ Active'} — ${u.exp?'ends '+new Date(u.exp).toLocaleDateString('en-GB'):'no end date'}`},c);
     if(u.machineId)el('small',{textContent:'Machine: '+u.machineId,style:'display:block;color:#9bc8ff;overflow-wrap:anywhere'},c);
     const row=el('div',{className:'row'},c);
-    const box=el('textarea',{readOnly:true,value:u.key,rows:3,style:'font-size:11px',onclick:()=>box.select()});c.insertBefore(box,row);
+    const box=el('textarea',{readOnly:true,value:String(u.key).replace(/\s+/g,''),rows:3,style:'font-size:11px',onclick:()=>box.select()});c.insertBefore(box,row);
     el('button',{textContent:'📋 Copy key',onclick:e=>copyText(u.key,box,e.target)},row);
     if(navigator.share)el('button',{textContent:'Share',onclick:()=>navigator.share({text:u.key}).catch(()=>{})},row);
     el('button',{textContent:u.off?'Turn on':'Turn off',onclick:()=>{u.off=!u.off;keep(d);show()}},row);
