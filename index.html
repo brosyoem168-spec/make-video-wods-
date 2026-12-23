@@ -477,13 +477,15 @@ const screen=()=>el('div',{style:'position:fixed;inset:0;z-index:9;background:#1
 
 const machineId=store.get('machineId')||(()=>{const v='LM-'+b64(crypto.getRandomValues(new Uint8Array(9))).toUpperCase();store.set('machineId',v);return v})();
 async function checkKey(key,lock){
-  try{const [p,s]=key.trim().split('.');
-    if(!p||!s)return 'Paste the license key provided by the admin.';
+  try{
+    const parts=String(key).trim().replace(/\\s+/g,'').split('.');
+    if(parts.length!==2||!parts[0]||!parts[1])return 'Invalid key format. Copy the complete key sent by the admin.';
+    const [p,s]=parts;
     const pub=await crypto.subtle.importKey('jwk',lock.pub,EC,false,['verify']);
     if(!await crypto.subtle.verify(SIG,pub,unb64(s),unb64(p)))return 'This license key is not valid.';
     const d=JSON.parse(new TextDecoder().decode(unb64(p)));
     if(!d.machineId)return 'This key is not linked to a machine ID. Ask the admin for a new key.';
-    if(d.machineId!==machineId)return 'This key belongs to a different machine ID.';
+    if(String(d.machineId).trim().toUpperCase()!==String(machineId).trim().toUpperCase())return 'This key belongs to a different machine ID. Send the exact Machine ID shown on this device to the admin.';
     if(lock.off.includes(d.id))return 'This key has been turned off.';
     if(d.exp&&Date.now()>d.exp)return 'This key has expired.';
     return ''}catch(e){
@@ -583,7 +585,8 @@ function panel(m,d){
   }},pinBox);
   el('h3',{textContent:'User license keys'},m);
   const name=el('input',{placeholder:'User name'},m);
-  const targetMachine=el('input',{placeholder:'User machine ID (paste the ID they sent you)'},m);
+  const targetMachine=el('input',{placeholder:'PASTE USER MACHINE ID here (from their app)'},m);
+  el('p',{textContent:'Workflow: user sends you their Machine ID → paste it here → Create key → copy the generated key → send it back to that user.',style:'color:#9bc8ff;font-size:13px;line-height:1.5'},m);
   const days=el('select',{},m);[['30 days',30],['90 days',90],['1 year',365],['No end date',0]].forEach(([t,v])=>el('option',{textContent:t,value:v},days));
   const list=el('div');
   const show=()=>{list.innerHTML='';d.users.forEach(u=>{const c=el('div',{style:'border:1px solid #35546e;border-radius:8px;padding:8px;margin-top:8px'},list);
@@ -599,9 +602,12 @@ function panel(m,d){
     if(!name.value.trim())return name.focus();
     if(!/^LM-[A-Z0-9_-]{8,}$/.test(targetMachine.value.trim())){targetMachine.focus();return alert('Paste a valid machine ID first.')}
     const id=b64(crypto.getRandomValues(new Uint8Array(6))),exp=+days.value?Date.now()+days.value*864e5:0;
-    const body=new TextEncoder().encode(JSON.stringify({id,exp,machineId:targetMachine.value.trim()}));
+    const userMachineId=targetMachine.value.trim().toUpperCase();
+    const body=new TextEncoder().encode(JSON.stringify({id,exp,machineId:userMachineId}));
     const priv=await crypto.subtle.importKey('jwk',d.priv,EC,false,['sign']);
-    d.users.push({id,name:name.value.trim(),machineId:targetMachine.value.trim(),exp,key:b64(body)+'.'+b64(await crypto.subtle.sign(SIG,priv,body))});keep(d);name.value='';targetMachine.value='';show()}},m);
+    const generatedKey=b64(body)+'.'+b64(await crypto.subtle.sign(SIG,priv,body));
+    d.users.push({id,name:name.value.trim(),machineId:userMachineId,exp,key:generatedKey});keep(d);name.value='';targetMachine.value='';show();
+    alert('License key generated for '+userMachineId+'. Copy the key and send it back to this user.');}},m);
   m.append(list);
   el('button',{className:'go',textContent:'⬇ Download user app (locked)',onclick:()=>{
     const data={pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]};
@@ -609,7 +615,7 @@ function panel(m,d){
     if(lockedSource===SOURCE||!lockedSource.includes('const LOCK='+JSON.stringify(data)+';/*lock*/'))return alert('Could not prepare the locked user app. Please reload the admin app and try again.');
     download('Lesson-Video-Maker-USER.html',lockedSource,'text/html')}},m);
   el('button',{className:'go',textContent:'💾 Save admin backup (keep it private)',onclick:()=>download('admin-backup.json',JSON.stringify(d),'application/json')},m);
-  el('p',{textContent:'IMPORTANT: Users must open the locked user app downloaded with the button above. Do NOT send them this admin app. Create the key using the Machine ID shown inside that user app, then send the complete key to that same user.',style:'color:#ffd166;font-weight:700;line-height:1.5'},m);
+  el('p',{textContent:'IMPORTANT: First download the locked User App from THIS Admin Panel and publish that file. This User App contains this admin account’s public verification key. Users send you the Machine ID shown in that app; paste it above, create the key, then send the complete key back to that same user. Never send the Admin App to users.',style:'color:#ffd166;font-weight:700;line-height:1.5'},m);
   el('p',{textContent:'After turning a key off or deleting it, download the user app again and upload the new locked version.'},m);
   show()}
 
