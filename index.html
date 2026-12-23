@@ -463,7 +463,11 @@ setShape();draw();listClips();document.fonts.ready.then(()=>draw());
 /* ---------- admin and user keys ---------- */
 const LOCK_DATA=LOCK;
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const unb64=t=>{
+  let v=String(t).replace(/-/g,'+').replace(/_/g,'/');
+  v += '='.repeat((4-v.length%4)%4);
+  return Uint8Array.from(atob(v),c=>c.charCodeAt(0));
+};
 const EC={name:'ECDSA',namedCurve:'P-256'},SIG={name:'ECDSA',hash:'SHA-256'};
 const load=()=>{try{return JSON.parse(store.get('adminData'))}catch(e){return null}};
 const keep=d=>store.set('adminData',JSON.stringify(d));
@@ -482,7 +486,12 @@ async function checkKey(key,lock){
     if(d.machineId!==machineId)return 'This key belongs to a different machine ID.';
     if(lock.off.includes(d.id))return 'This key has been turned off.';
     if(d.exp&&Date.now()>d.exp)return 'This key has expired.';
-    return ''}catch(e){return window.isSecureContext&&crypto.subtle?'This license key is not valid.':'Open this app from its HTTPS link.'}}
+    return ''}catch(e){
+    console.error('License validation failed:',e);
+    return window.isSecureContext&&crypto.subtle
+      ? 'Could not read this key. Copy the complete key again from Admin and paste it without spaces.'
+      : 'Open this app from its HTTPS link (https://).';
+  }}
 
 /* User activation screen: machine ID first, then paste the admin-issued key. */
 function lockApp(){
@@ -596,9 +605,12 @@ function panel(m,d){
   m.append(list);
   el('button',{className:'go',textContent:'⬇ Download user app (locked)',onclick:()=>{
     const data={pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]};
-    download('index.html',SOURCE.replace(/const LOCK=[^\n]*;\/\*lock\*\//,()=>`const LOCK=${JSON.stringify(data)};/*lock*/`),'text/html')}},m);
+    const lockedSource=SOURCE.replace(/const LOCK=[^\n]*;\/\*lock\*\//,()=>`const LOCK=${JSON.stringify(data)};/*lock*/`);
+    if(lockedSource===SOURCE||!lockedSource.includes('const LOCK='+JSON.stringify(data)+';/*lock*/'))return alert('Could not prepare the locked user app. Please reload the admin app and try again.');
+    download('Lesson-Video-Maker-USER.html',lockedSource,'text/html')}},m);
   el('button',{className:'go',textContent:'💾 Save admin backup (keep it private)',onclick:()=>download('admin-backup.json',JSON.stringify(d),'application/json')},m);
-  el('p',{textContent:'After turning a key off or deleting it, download the user app again and upload it to your website.'},m);
+  el('p',{textContent:'IMPORTANT: Users must open the locked user app downloaded with the button above. Do NOT send them this admin app. Create the key using the Machine ID shown inside that user app, then send the complete key to that same user.',style:'color:#ffd166;font-weight:700;line-height:1.5'},m);
+  el('p',{textContent:'After turning a key off or deleting it, download the user app again and upload the new locked version.'},m);
   show()}
 
 lockApp();
