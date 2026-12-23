@@ -6,7 +6,7 @@
 <title>Lesson Video Maker</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&family=Poppins:wght@400;700&family=Fredoka:wght@400;700&family=Baloo+2:wght@400;800&family=Noto+Sans+Khmer:wght@400;700&family=Kantumruy+Pro:wght@400;700&family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{overscroll-behavior-y:contain}body{margin:0;background:#10202f;color:#eef4f8;font:15px system-ui,'Noto Sans Khmer',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#10202f;color:#eef4f8;font:15px system-ui,'Noto Sans Khmer',sans-serif}
 main{max-width:520px;margin:auto;padding:0 16px 40px}
 #top{position:sticky;top:0;background:#10202f;padding:8px 0;z-index:2;text-align:center}
 canvas{max-width:100%;max-height:36vh;border-radius:10px;background:#000}
@@ -53,7 +53,6 @@ Take a shower | ធេក អឺ ស្សាវើ | ងូតទឹក | 🚿
 Eat breakfast | អ៊ីត ប្រេកហ្វាស | ញ៉ាំអាហារពេលព្រឹក | 🍳
 Go to work | ហ្គូ ធូ វើក | ទៅធ្វើការ | 🚌
 Go to sleep | ហ្គូ ធូ ស្លីប | ចូលគេង | 😴</textarea>
-<button id="rScript" class="go" style="background:#8b3a3a">↺ Reset script</button>
 </section>
 
 <section id="style">
@@ -68,8 +67,6 @@ Go to sleep | ហ្គូ ធូ ស្លីប | ចូលគេង | 😴</t
 <label>Bottom bar text</label><input id="bar" value="🎧 ស្តាប់ ហើយនិយាយតាម">
 <label>អ្នកចង្អុល (Teacher)</label><select id="mascot"><option value="ladyTeacher">អ្នកគ្រូ (Lady teacher)</option><option value="manTeacher">លោកគ្រូ (Man teacher)</option><option value="rabbit">ទន្សាយ (Rabbit)</option><option value="monkey">ស្វា (Monkey)</option><option value="cat">ឆ្មា (Cat)</option><option value="bear">ខ្លាឃ្មុំ (Bear)</option><option value="elephant">ដំរី (Elephant)</option><option value="robot">រ៉ូបូត (Robot)</option><option value="owl" selected>ទីទុយ (Owl)</option><option value="own">My own image</option><option value="none">None</option></select>
 <label>Photos (tap to replace any picture)</label><div id="pics"></div>
-<button id="rPics" class="go" style="background:#8b3a3a">🗑 Remove all photos</button>
-<button id="rStyle" class="go" style="background:#8b3a3a">↺ Reset style</button>
 </section>
 
 <section id="voice">
@@ -83,13 +80,12 @@ Go to sleep | ហ្គូ ធូ ស្លីប | ចូលគេង | 😴</t
 <label>Edge speed (0.5 to 1.5)</label><input id="speed" type="number" step="0.05" min="0.5" max="1.5" value="0.9">
 <label><input id="readKm" type="checkbox" checked> Also read the Khmer meaning</label>
 <div class="row"><div><label>Repeat English</label><select id="repeat"><option>1</option><option selected>2</option><option>3</option></select></div><div><label>Pause to repeat (sec)</label><input id="pause" type="number" value="1.2" step="0.2" min="0"></div></div>
-<label>My audio files: one per line, named 01, 02, 03…</label><input id="files" type="file" accept="audio/*" multiple><div class="row"><small id="filesInfo"></small><button id="filesX" style="flex:0 0 auto">✕ Remove files</button></div>
-<label>Background music (optional)</label><input id="music" type="file" accept="audio/*"><div class="row"><small id="musicInfo"></small><button id="musicX" style="flex:0 0 auto">✕ Remove music</button></div>
+<label>My audio files: one per line, named 01, 02, 03…</label><input id="files" type="file" accept="audio/*" multiple>
+<label>Background music (optional)</label><input id="music" type="file" accept="audio/*">
 <label>Music volume</label><input id="mvol" type="range" min="0" max="0.5" step="0.01" value="0.08">
 <button id="test" class="go">🔊 Test voice</button>
 <button id="all" class="go" style="background:#e8782f">🎙 Generate all audios</button>
 <label>Texts for audio (make or import each one)</label><div id="clips"></div>
-<button id="rAudio" class="go" style="background:#8b3a3a">🗑 Remove all audio</button>
 <button id="srv" class="go" style="background:#2f6f9f">🩺 Check my Edge server</button>
 <pre id="report" style="white-space:pre-wrap;word-break:break-word;font-size:12px"></pre>
 <button id="check" class="go" style="background:#2f6f9f">🔌 Check connection</button>
@@ -99,12 +95,11 @@ Go to sleep | ហ្គូ ធូ ស្លីប | ចូលគេង | 😴</t
 <label>Video speed (frames per second)</label><select id="fps"><option>30</option><option>24</option></select>
 <label>Quality</label><select id="rate"><option value="4000000">Normal</option><option value="8000000">High</option><option value="2500000">Small file</option></select>
 <div id="result" style="margin-top:12px"></div>
-<button id="rAll" class="go" style="background:#8b3a3a">🧹 Reset everything (keeps your keys and login)</button>
 <div class="row"><button id="save" class="go">Save project</button><label class="btn go" style="text-align:center">Open project<input id="load" type="file" accept=".json" hidden></label></div>
 </section>
 
 <section id="help">
-<button class="go" style="background:#8b3a3a" onclick="localStorage.removeItem('userKey');localStorage.removeItem('session');location.reload()">🚪 Log out</button>
+<button class="go" style="background:#8b3a3a" onclick="localStorage.removeItem('userKey');location.reload()">🚪 Log out</button>
 <h3>Steps</h3><ol><li>Script: write or generate lines.</li><li>Style: choose colors and fonts.</li><li>Voice: add your API key and test.</li><li>Preview, then Export.</li></ol>
 <h3>Tips for good results</h3>
 <ul>
@@ -127,15 +122,6 @@ const LOCK=null;/*lock*/
 const $=id=>document.getElementById(id), cv=$('cv'), x=cv.getContext('2d');
 const say=t=>$('status').textContent=t;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-/* photos and audio are kept in the browser database so a refresh does not lose them */
-const dbp=new Promise(ok=>{try{const r=indexedDB.open('lessonMaker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
-async function dbDo(mode,fn){const db=await dbp;if(!db)return;return new Promise(ok=>{try{const t=db.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>{say('Phone storage is full or blocked. This will not be kept after refresh.');ok()}}catch(e){ok()}})}
-const dbPut=(k,v)=>dbDo('readwrite',o=>v?o.put(v,k):o.delete(k));
-class Saved extends Map{constructor(prefix,toBlob){super();this.prefix=prefix;this.toBlob=toBlob}
-  set(k,v){super.set(k,v);dbPut(this.prefix+k,this.toBlob(v));return this}
-  delete(k){dbPut(this.prefix+k,null);return super.delete(k)}
-  clear(){[...this.keys()].forEach(k=>this.delete(k))}}
-let musicBlob=null,myFiles=[];
 const themes={Classroom:['#e9d2ac','#fdfcf7','#2e8a10','#14283a','#1b7470'],'Clean blue':['#dcebfa','#ffffff','#1457a8','#14283a','#2f7fd1'],'Night':['#0d1b2a','#1b2d44','#ffd166','#ffffff','#e8782f'],'Candy':['#ffe0ec','#ffffff','#d6336c','#3b1f2b','#845ef7']};
 const voices='Zephyr Puck Charon Kore Fenrir Leda Orus Aoede Callirrhoe Autonoe Enceladus Iapetus Umbriel Algieba Despina Erinome Algenib Rasalgethi Laomedeia Achernar Alnilam Schedar Gacrux Pulcherrima Achird Zubenelgenubi Sadachbia Sadaltager Sulafat Vindemiatrix'.split(' ');
 $('theme').innerHTML=Object.keys(themes).map(t=>`<option>${t}</option>`).join('');
@@ -149,25 +135,25 @@ function getProject(){const o={};saved.forEach(i=>o[i]=$(i).type==='checkbox'?$(
 function setProject(o){saved.forEach(i=>{if(i in o){if($(i).type==='checkbox')$(i).checked=o[i];else $(i).value=o[i]}});setShape()}
 function setShape(){const [w,h]=$('shape').value.split('x').map(Number);cv.width=w;cv.height=h}
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on');store.set('tab',b.dataset.t)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on')});
 
 const items=()=>$('lines').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(([en,pr='',km='',emoji=''])=>({en,pr,km,emoji}));
 let mascotImg=null,logoImg=null;
 
 
-const pics=new Saved('pic:',img=>img._blob);
+const pics=new Map();
 /* draw a photo inside a box; cover fills it, otherwise the whole photo is shown */
 function photo(img,a,b,w,h,cover,r=16){const k=(cover?Math.max:Math.min)(w/img.width,h/img.height),dw=img.width*k,dh=img.height*k,dx=a+(w-dw)/2,dy=b+(h-dh)/2;
   x.save();x.beginPath();x.roundRect(cover?a:dx,cover?b:dy,cover?w:dw,cover?h:dh,r);x.clip();x.drawImage(img,dx,dy,dw,dh);x.restore()}
 function renderPics(){const box=$('pics');box.innerHTML='';
   const slots=[['bg','Background'],['board','Board'],['title','Title screen picture'],['end','End screen picture'],['teacher','Teacher'],['logo','Logo'],...items().map((it,i)=>['item:'+it.en,`${i+1}. ${it.en} ${it.emoji}`])];
   const get=k=>k==='teacher'?mascotImg:k==='logo'?logoImg:pics.get(k);
-  const set=(k,v)=>{if(k==='teacher'||k==='logo')dbPut('pic:'+k,v?._blob);if(k==='teacher'){mascotImg=v;$('mascot').value=v?'own':'owl';persist()}else if(k==='logo')logoImg=v;else v?pics.set(k,v):pics.delete(k);renderPics();draw()};
+  const set=(k,v)=>{if(k==='teacher'){mascotImg=v;$('mascot').value=v?'own':'owl';persist()}else if(k==='logo')logoImg=v;else v?pics.set(k,v):pics.delete(k);renderPics();draw()};
   for(const [k,name] of slots){const d=document.createElement('div');d.className='row';d.style.cssText='align-items:center;margin-top:6px';
     const t=document.createElement('span');t.textContent=name;d.append(t);
     const cur=get(k);if(cur){const m=new Image();m.src=cur.src;m.style.cssText='flex:0 0 44px;height:44px;object-fit:cover;border-radius:6px';d.append(m)}
     const f=document.createElement('input');f.type='file';f.accept='image/*';f.hidden=true;
-    f.onchange=()=>{const file=f.files[0];if(!file)return;const i=new Image();i._blob=file;i.onload=()=>set(k,i);i.onerror=()=>say('That photo could not be read.');i.src=URL.createObjectURL(file)};
+    f.onchange=()=>{const file=f.files[0];if(!file)return;const i=new Image();i.onload=()=>set(k,i);i.onerror=()=>say('That photo could not be read.');i.src=URL.createObjectURL(file)};
     const btn=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.style.flex='0 0 auto';b.onclick=fn;d.append(b)};
     btn('🖼 Photo',()=>f.click());if(cur)btn('✕',()=>set(k,null));
     d.append(f);box.append(d)}}
@@ -258,19 +244,12 @@ async function api(url,opt){
   const host=new URL(url,location.href).host;
   for(let n=0;;n++){let r;
     try{r=await fetch(url,opt)}catch(e){
-      const google=host.startsWith('generativelanguage');
-      let why='Check your internet or VPN.';
-      if(!google){say('Contacting your server (up to 90 seconds)…');
-        try{await fetch(new URL(url,location.href).origin,{mode:'no-cors',signal:AbortSignal.timeout(90000)});
-          if(n<2){await sleep(3000);continue}
-          why='The server is online but blocks this app (CORS) or crashes. Deploy server.py on Render and use its new link.'}
-        catch(x){why='The server does not answer. Check the link, and on Render check that the service says Live.'}}
-      else if(n<2){await sleep(1500);continue}
-      const err=new Error(`Cannot use ${host}. ${why}`);err.network=true;throw err}
+      const slow=host.endsWith('.onrender.com');
+      if(n<(slow?8:2)){if(slow)say(`Waking up your server… (${n+1}/8)`);await sleep(slow?10000:1500);continue}
+      const err=new Error(`Cannot reach ${host}. `+(location.protocol.startsWith('http')?'Check internet, VPN or ad blocker, then tap "Check connection" in the Voice tab.':'You opened this as a phone file. Upload it to Netlify or GitHub Pages and open the https link.'));
+      err.network=true;throw err}
     if(r.ok)return r;
     if(r.status===429&&n<3&&!host.startsWith('generativelanguage')){say('Limit reached, waiting…');await sleep(20000*(n+1));continue}
-    if(r.status===404&&!host.startsWith('generativelanguage'))throw new Error(`${host} has no speech address (404). Deploy server.py on Render and use its new link.`);
-    if([502,503].includes(r.status)&&n<4&&!host.startsWith('generativelanguage')){say('Server is starting…');await sleep(10000);continue}
     const err=new Error(`Server said ${r.status}: ${(await r.text()).slice(0,200)}`);err.status=r.status;throw err}}
 const keyList=()=>[...new Set($('keys').value.split(/[\s,;]+/).filter(Boolean))];
 const rest=new Map();let lastKey=0;
@@ -298,13 +277,8 @@ async function gemini(models,call){
   throw last||new Error('No working key. Tap "Check connection" to test your keys.')}
 function wavFromPcm(pcm){const b=new ArrayBuffer(44+pcm.length),v=new DataView(b),w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
   w(0,'RIFF');v.setUint32(4,36+pcm.length,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length,true);new Uint8Array(b,44).set(pcm);return b}
-let edgeDown=0;
 async function speak(t,lang){
-  if($('engine').value!=='edge')return voice(t,lang,$('engine').value);
-  if(edgeDown<Date.now()||!keyList().length)try{return await voice(t,lang,'edge')}
-  catch(e){if(!keyList().length)throw new Error(e.message+' Or add a Gemini API key to use as a backup.');edgeDown=Date.now()+120000;$('report').textContent='Edge problem: '+e.message+'\nUsing Gemini instead.'}
-  say('Edge failed, using Gemini voice…');return voice(t,lang,'gemini')}
-async function voice(t,lang,eng){
+  const eng=$('engine').value;
   const key=JSON.stringify([eng,t,lang,$('ttsModel').value,$('gVoice').value,$('gStyle').value,$('edgeUrl').value,$('eEn').value,$('eKm').value,$('speed').value]);
   if(cache.has(key))return cache.get(key);
   let buf;
@@ -340,15 +314,15 @@ async function voice(t,lang,eng){
   }
   cache.set(key,buf);return buf}
 
-const imported=new Saved('imp:',b=>wavBlob(b)),made=new Saved('made:',b=>wavBlob(b)),id=j=>j.lang+'|'+j.text;
+const imported=new Map(),made=new Map(),id=j=>j.lang+'|'+j.text;
 const tts=()=>['gemini','edge'].includes($('engine').value);
 const jobs=()=>items().flatMap((it,i)=>[{i,lang:'en',text:it.en},...($('readKm').checked&&it.km?[{i,lang:'km',text:it.km}]:[])]);
-async function clip(j){if(imported.has(id(j)))return imported.get(id(j));if(!tts())return null;if(made.has(id(j)))return made.get(id(j));const b=await speak(j.text,j.lang);made.set(id(j),b);return b}
+async function clip(j){if(imported.has(id(j)))return imported.get(id(j));if(!tts())return null;const b=await speak(j.text,j.lang);made.set(id(j),b);return b}
 
 async function build(){
   const list=items();if(!list.length)throw new Error('Add at least one line.');
   const eng=$('engine').value,pause=+$('pause').value;
-  const files=[...myFiles].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  const files=[...$('files').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   const segs=[{type:'title',dur:3,clips:[]}];
   for(let i=0;i<list.length;i++){
     say(`Preparing ${i+1}/${list.length}…`);
@@ -360,7 +334,7 @@ async function build(){
     if($('readKm').checked&&list[i].km){const km=await clip({lang:'km',text:list[i].km});if(km)add(km,.5)}
     s.dur=Math.max(3.5,at+.3);segs.push(s)}
   segs.push({type:'end',dur:3,clips:[]});
-  let music=null;if(musicBlob)music=await decode(await musicBlob.arrayBuffer());
+  let music=null;if($('music').files[0])music=await decode(await $('music').files[0].arrayBuffer());
   return {segs,music,total:segs.reduce((a,s)=>a+s.dur,0)}}
 
 /* ---------- play and record ---------- */
@@ -406,8 +380,8 @@ async function start(record){
   finally{busy=false}}
 $('play').onclick=()=>start(false);$('export').onclick=()=>start(true);$('stop').onclick=()=>{stop();say('Stopped.')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run?.rec)stop()});
-$('test').onclick=async()=>{edgeDown=0;$('report').textContent='';try{audio();if(!['gemini','edge'].includes($('engine').value))return say('Choose Gemini or Edge to test.');say('Making voice…');
-  const b=await speak(items()[0]?.en||'Hello','en'),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();say($('report').textContent?'Edge failed. Gemini backup voice is OK.':'Voice OK.')}catch(e){say(e.message)}};
+$('test').onclick=async()=>{try{audio();if(!['gemini','edge'].includes($('engine').value))return say('Choose Gemini or Edge to test.');say('Making voice…');
+  const b=await speak(items()[0]?.en||'Hello','en'),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();say('Voice OK.')}catch(e){say(e.message)}};
 
 $('check').onclick=async()=>{const keys=keyList();if(!keys.length)return say('Add your Gemini API key in the Script tab.');
   $('report').textContent='';rest.clear();let ok=0;
@@ -480,11 +454,10 @@ const persist=()=>store.set('lessonProject',JSON.stringify(getProject()));
 $('keys').value=store.get('gkeys')??store.get('gkey')??'';
 $('keys').addEventListener('input',()=>store.set('gkeys',$('keys').value));
 $('showKeys').onchange=()=>$('keys').style.webkitTextSecurity=$('showKeys').checked?'none':'disc';
+try{setProject(JSON.parse(store.get('lessonProject')||'{}'))}catch(e){}
 document.addEventListener('input',e=>{if(e.target.id==='theme')applyTheme();if(e.target.id==='shape')setShape();if(e.target.type!=='file'){persist();if(!run)draw()}});
 $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(getProject(),null,1)],{type:'application/json'}));a.download='project.json';a.click()};
 $('load').onchange=async()=>{try{setProject(JSON.parse(await $('load').files[0].text()));persist();draw();listClips();say('Project opened.')}catch(e){say('That file is not a project.')}};
-const DEFAULTS=getProject();
-try{setProject(JSON.parse(store.get('lessonProject')||'{}'))}catch(e){}
 setShape();draw();listClips();document.fonts.ready.then(()=>draw());
 
 /* ---------- admin and user keys ---------- */
@@ -498,35 +471,51 @@ const hash=async(p,salt)=>b64(await crypto.subtle.digest('SHA-256',new TextEncod
 const el=(tag,props={},parent)=>{const e=Object.assign(document.createElement(tag),props);parent?.append(e);return e};
 const screen=()=>el('div',{style:'position:fixed;inset:0;z-index:9;background:#10202f;overflow:auto;padding:16px'},document.body);
 
+const machineId=store.get('machineId')||(()=>{const v='LM-'+b64(crypto.getRandomValues(new Uint8Array(9))).toUpperCase();store.set('machineId',v);return v})();
 async function checkKey(key,lock){
   try{const [p,s]=key.trim().split('.');
+    if(!p||!s)return 'Paste the license key provided by the admin.';
     const pub=await crypto.subtle.importKey('jwk',lock.pub,EC,false,['verify']);
-    if(!await crypto.subtle.verify(SIG,pub,unb64(s),unb64(p)))return 'This key is not valid.';
+    if(!await crypto.subtle.verify(SIG,pub,unb64(s),unb64(p)))return 'This license key is not valid.';
     const d=JSON.parse(new TextDecoder().decode(unb64(p)));
+    if(!d.machineId)return 'This key is not linked to a machine ID. Ask the admin for a new key.';
+    if(d.machineId!==machineId)return 'This key belongs to a different machine ID.';
     if(lock.off.includes(d.id))return 'This key has been turned off.';
     if(d.exp&&Date.now()>d.exp)return 'This key has expired.';
-    return ''}catch(e){return window.isSecureContext&&crypto.subtle?'This key is not valid.':'Open this app from its https link.'}}
+    return ''}catch(e){return window.isSecureContext&&crypto.subtle?'This license key is not valid.':'Open this app from its HTTPS link.'}}
 
-/* nothing can be used before logging in */
+/* User activation screen: machine ID first, then paste the admin-issued key. */
 function lockApp(){
   const main=document.querySelector('main');main.hidden=true;
-  const s=screen(),m=el('div',{style:'max-width:420px;margin:12vh auto;text-align:center'},s);
-  const icon=el('div',{textContent:'🔐',style:'font-size:64px'},m);
-  el('h3',{textContent:'Log in to use the app'},m);
-  const d=load(),master=!LOCK_DATA,setup=master&&!d;
-  el('p',{textContent:setup?'First time: create your admin password (6 or more characters).':master?'Enter your admin password or a user key.':'Enter your access key.'},m);
-  const i=el('input',{type:master?'password':'text',value:master?'':store.get('userKey')||''},m),msg=el('p',{},m),b=el('button',{className:'go',textContent:setup?'Create and open':'Log in'},m);
-  const enter=()=>{if(master)store.set('session',load()?.pw||'');main.hidden=false;s.remove();draw()};
-  if(master&&d&&store.get('session')===d.pw)return enter();
-  b.onclick=async()=>{const v=i.value.trim();
-    if(!window.crypto?.subtle)return msg.textContent='Open this app from its https link.';
-    if(setup){if(v.length<6)return msg.textContent='Use 6 or more characters.';await createAdmin(v);return enter()}
-    if(master){const a=load();if(await hash(v,a.salt)===a.pw)return enter()}
-    const bad=await checkKey(v,LOCK_DATA||{pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]});
-    if(bad)return msg.textContent=master?'Wrong password or key.':bad;
-    store.set('userKey',v);enter()};
-  i.onkeydown=e=>{if(e.key==='Enter')b.onclick()};
-  if(!master){let n=[];icon.onclick=()=>{n=[...n.filter(t=>Date.now()-t<3000),Date.now()];if(n.length>=5){n=[];openAdmin()}};if(i.value)b.onclick()}}
+  const s=screen(),m=el('div',{style:'max-width:460px;margin:7vh auto;text-align:center;padding:8px'},s);
+  el('div',{textContent:'🎬',style:'font-size:58px;margin-bottom:4px'},m);
+  const brand=el('h2',{innerHTML:'Lesson <span style="color:#ffd43b">Video</span> Maker',style:'margin:0 0 22px;font-size:27px;user-select:none'},m);
+  const idCard=el('div',{style:'background:#142f58;border:2px solid #168df0;border-radius:16px;padding:15px;text-align:left;margin:12px 0 24px'},m);
+  el('div',{textContent:'YOUR MACHINE ID',style:'font-size:13px;color:#9bc8ff;font-weight:800;letter-spacing:1px'},idCard);
+  const idRow=el('div',{style:'display:flex;align-items:center;gap:8px;margin-top:7px'},idCard);
+  const idText=el('input',{value:machineId,readOnly:true,style:'font-size:16px;font-weight:800;flex:1;min-width:0;background:#102b50;border:0;padding:8px 2px'},idRow);
+  el('button',{textContent:'📋 Copy',style:'background:#087ee5',onclick:async e=>{await copyText(machineId,idText,e.target)}},idRow);
+  el('h3',{textContent:'Activate with license key',style:'margin:18px 0 10px'},m);
+  const i=el('textarea',{rows:3,placeholder:'Paste your license key here…',style:'resize:vertical;text-align:left'},m);
+  const msg=el('p',{style:'min-height:22px;font-size:13px;color:#ffd166'},m);
+  const b=el('button',{className:'go',textContent:'✓  Activate',style:'font-size:19px;padding:15px;background:#18b957'},m);
+  b.onclick=async()=>{
+    const v=i.value.trim();if(!v){msg.textContent='Please paste your license key.';return}
+    if(!window.crypto?.subtle){msg.textContent='Please open this app from its HTTPS link.';return}
+    const d=load();const lock=LOCK_DATA|| (d?.pub?{pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]}:null);
+    if(!lock){msg.textContent='License service is not configured. Contact the admin on Telegram.';return}
+    b.disabled=true;b.textContent='Checking…';
+    const bad=await checkKey(v,lock);b.disabled=false;b.textContent='✓  Activate';
+    if(bad){msg.textContent=bad;return}
+    store.set('userKey',v);main.hidden=false;s.remove();draw();
+  };
+  i.value=store.get('userKey')||'';
+  if(i.value&&LOCK_DATA)b.onclick();
+  const tg=el('a',{href:'https://t.me/Mr_BROS_Kh',target:'_blank',rel:'noopener',textContent:'✈ Contact Admin on Telegram',style:'display:block;color:#22c5f5;font-size:17px;font-weight:800;margin:28px 0 8px;text-decoration:none'},m);
+  el('div',{textContent:'t.me/Mr_BROS_Kh',style:'color:#b9cbe2;font-size:14px'},m);
+  // Admin access is intentionally invisible: tap the app title five times quickly.
+  let taps=[];brand.addEventListener('click',()=>{const now=Date.now();taps=taps.filter(t=>now-t<3000);taps.push(now);if(taps.length>=5){taps=[];openAdmin()}});
+}
 
 async function createAdmin(password){
   const pair=await crypto.subtle.generateKey(EC,true,['sign','verify']),salt=b64(crypto.getRandomValues(new Uint8Array(12)));
@@ -538,14 +527,26 @@ async function openAdmin(){
   if(LOCK_DATA&&d?.pub?.x!==LOCK_DATA.pub.x)return;
   const s=screen(),m=el('div',{style:'max-width:520px;margin:auto'},s);
   el('button',{textContent:'✕ Close',onclick:()=>s.remove()},m);
-  el('h3',{textContent:d?'Admin password':'Create your admin password (6 or more characters)'},m);
-  const pw=el('input',{type:'password'},m),msg=el('p',{},m),ok=el('button',{className:'go',textContent:'Enter'},m);
+  el('h3',{textContent:'Admin access'},m);
+  el('p',{textContent:'Enter your admin PIN to manage license keys.'},m);
+  const pw=el('input',{type:'password',inputMode:'numeric',placeholder:'Enter admin PIN',autocomplete:'off'},m),msg=el('p',{},m),ok=el('button',{className:'go',textContent:'Open admin panel'},m);
   const restore=el('input',{type:'file',accept:'.json',hidden:true},m);
   el('button',{className:'go',textContent:'Restore admin backup',onclick:()=>restore.click()},m);
   restore.onchange=async()=>{try{const j=JSON.parse(await restore.files[0].text());if(!j.priv||!j.pw)throw 0;keep(j);d=j;msg.textContent='Restored. Enter your password.'}catch(e){msg.textContent='That is not an admin backup.'}};
   ok.onclick=async()=>{
-    if(!d){if(pw.value.length<6)return msg.textContent='Use 6 or more characters.';d=await createAdmin(pw.value)}
-    else if(await hash(pw.value,d.salt)!==d.pw)return msg.textContent='Wrong password.';
+    const entered=pw.value.trim();
+    if(!d){
+      if(entered!=='2006')return msg.textContent='Incorrect admin PIN.';
+      d=await createAdmin('2006');
+      d.pinSalt=b64(crypto.getRandomValues(new Uint8Array(12)));
+      d.pinHash=await hash('2006',d.pinSalt);keep(d);
+    } else {
+      const pinOK=d.pinSalt&&d.pinHash
+        ? await hash(entered,d.pinSalt)===d.pinHash
+        : entered==='2006'||(d.salt&&await hash(entered,d.salt)===d.pw);
+      if(!pinOK)return msg.textContent='Incorrect admin PIN.';
+      if(!d.pinSalt){d.pinSalt=b64(crypto.getRandomValues(new Uint8Array(12)));d.pinHash=await hash('2006',d.pinSalt);keep(d)}
+    }
     panel(m,d)};
 }
 
@@ -559,12 +560,26 @@ function download(name,text,type){const a=el('a',{href:URL.createObjectURL(new B
 
 function panel(m,d){
   const close=m.firstChild;m.innerHTML='';m.append(close);
-  el('h3',{textContent:'User keys'},m);
+  el('h3',{textContent:'Admin license key manager'},m);
+  const pinBox=el('div',{style:'border:1px solid #35546e;border-radius:8px;padding:10px;margin:10px 0'},m);
+  el('strong',{textContent:'Admin PIN settings'},pinBox);
+  const newPin=el('input',{type:'password',inputMode:'numeric',placeholder:'New 4–12 digit PIN',autocomplete:'new-password'},pinBox);
+  const pinMsg=el('p',{style:'font-size:13px'},pinBox);
+  el('button',{className:'go',textContent:'Change admin PIN',onclick:async()=>{
+    const v=newPin.value.trim();
+    if(!/^\d{4,12}$/.test(v)){pinMsg.textContent='PIN must contain 4–12 digits.';return}
+    d.pinSalt=b64(crypto.getRandomValues(new Uint8Array(12)));
+    d.pinHash=await hash(v,d.pinSalt);keep(d);newPin.value='';
+    pinMsg.textContent='Admin PIN updated successfully.';
+  }},pinBox);
+  el('h3',{textContent:'User license keys'},m);
   const name=el('input',{placeholder:'User name'},m);
+  const targetMachine=el('input',{placeholder:'User machine ID (paste the ID they sent you)'},m);
   const days=el('select',{},m);[['30 days',30],['90 days',90],['1 year',365],['No end date',0]].forEach(([t,v])=>el('option',{textContent:t,value:v},days));
   const list=el('div');
   const show=()=>{list.innerHTML='';d.users.forEach(u=>{const c=el('div',{style:'border:1px solid #35546e;border-radius:8px;padding:8px;margin-top:8px'},list);
     el('div',{textContent:`${u.name} — ${u.off?'⛔ Off':u.exp&&Date.now()>u.exp?'⌛ Expired':'✅ Active'} — ${u.exp?'ends '+new Date(u.exp).toLocaleDateString('en-GB'):'no end date'}`},c);
+    if(u.machineId)el('small',{textContent:'Machine: '+u.machineId,style:'display:block;color:#9bc8ff;overflow-wrap:anywhere'},c);
     const row=el('div',{className:'row'},c);
     const box=el('textarea',{readOnly:true,value:u.key,rows:3,style:'font-size:11px',onclick:()=>box.select()});c.insertBefore(box,row);
     el('button',{textContent:'📋 Copy key',onclick:e=>copyText(u.key,box,e.target)},row);
@@ -573,10 +588,11 @@ function panel(m,d){
     el('button',{textContent:'Delete',onclick:()=>{if(!confirm(`Delete ${u.name}? The key will stop working in the next user app you download.`))return;d.users=d.users.filter(v=>v!==u);d.deleted=[...(d.deleted||[]),u.id];keep(d);show()}},row)})};
   el('button',{className:'go',textContent:'+ Create key',onclick:async()=>{
     if(!name.value.trim())return name.focus();
+    if(!/^LM-[A-Z0-9_-]{8,}$/.test(targetMachine.value.trim())){targetMachine.focus();return alert('Paste a valid machine ID first.')}
     const id=b64(crypto.getRandomValues(new Uint8Array(6))),exp=+days.value?Date.now()+days.value*864e5:0;
-    const body=new TextEncoder().encode(JSON.stringify({id,exp}));
+    const body=new TextEncoder().encode(JSON.stringify({id,exp,machineId:targetMachine.value.trim()}));
     const priv=await crypto.subtle.importKey('jwk',d.priv,EC,false,['sign']);
-    d.users.push({id,name:name.value.trim(),exp,key:b64(body)+'.'+b64(await crypto.subtle.sign(SIG,priv,body))});keep(d);name.value='';show()}},m);
+    d.users.push({id,name:name.value.trim(),machineId:targetMachine.value.trim(),exp,key:b64(body)+'.'+b64(await crypto.subtle.sign(SIG,priv,body))});keep(d);name.value='';targetMachine.value='';show()}},m);
   m.append(list);
   el('button',{className:'go',textContent:'⬇ Download user app (locked)',onclick:()=>{
     const data={pub:d.pub,off:[...d.users.filter(u=>u.off).map(u=>u.id),...(d.deleted||[])]};
@@ -585,39 +601,7 @@ function panel(m,d){
   el('p',{textContent:'After turning a key off or deleting it, download the user app again and upload it to your website.'},m);
   show()}
 
-let taps=[];
-cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();if((e.clientY-r.top)/r.height>.12)return;
-  taps=[...taps.filter(t=>Date.now()-t<3000),Date.now()];if(taps.length>=5){taps=[];openAdmin()}});
 lockApp();
-
-/* ---------- restore after refresh, remove and reset ---------- */
-const showNames=()=>{$('musicInfo').textContent=musicBlob?'Music: '+(musicBlob.name||'saved'):'No music';$('filesInfo').textContent=myFiles.length?myFiles.length+' audio files saved':'No files'};
-$('edgeKey').value=store.get('edgeKey')||'';$('edgeKey').addEventListener('input',()=>store.set('edgeKey',$('edgeKey').value));
-$('music').onchange=()=>{musicBlob=$('music').files[0]||musicBlob;dbPut('music',musicBlob);showNames()};
-$('files').onchange=()=>{if($('files').files.length){myFiles=[...$('files').files];dbPut('files',myFiles)}showNames()};
-const dropMusic=()=>{musicBlob=null;$('music').value='';dbPut('music',null);showNames()};
-const dropFiles=()=>{myFiles=[];$('files').value='';dbPut('files',null);showNames()};
-const dropPics=()=>{pics.clear();mascotImg=logoImg=null;dbPut('pic:teacher',null);dbPut('pic:logo',null);if($('mascot').value==='own')$('mascot').value='owl'};
-const dropAudio=()=>{imported.clear();made.clear();cache.clear();dropFiles()};
-const reset=ids=>{const o={};ids.forEach(i=>{if(i in DEFAULTS)o[i]=DEFAULTS[i]});setProject(o)};
-const inside=sec=>saved.filter(i=>$(sec).contains($(i)));
-const ask=(btn,text,fn)=>$(btn).onclick=()=>{if(!confirm(text))return;stop();fn();persist();listClips();draw();say('Done.')};
-$('musicX').onclick=dropMusic;$('filesX').onclick=dropFiles;
-ask('rScript','Reset the script to the example?',()=>reset(inside('script')));
-ask('rStyle','Reset colors, fonts and sizes?',()=>reset(inside('style')));
-ask('rPics','Remove all your photos?',dropPics);
-ask('rAudio','Remove all audio (made and imported)?',dropAudio);
-ask('rAll','Reset script, style, voice, photos, audio and music?',()=>{dropPics();dropAudio();dropMusic();reset(saved)});
-document.querySelector(`nav [data-t="${store.get('tab')}"]`)?.click();
-showNames();
-(async()=>{const names=await dbDo('readonly',o=>o.getAllKeys())||[];
-  for(const n of names){const v=await dbDo('readonly',o=>o.get(n));if(!v)continue;
-    try{const cut=n.indexOf(':'),kind=n.slice(0,cut),k=n.slice(cut+1);
-      if(n==='music')musicBlob=v;else if(n==='files')myFiles=v;
-      else if(kind==='pic'){const i=new Image();i._blob=v;i.src=URL.createObjectURL(v);await i.decode();
-        if(k==='teacher')mascotImg=i;else if(k==='logo')logoImg=i;else Map.prototype.set.call(pics,k,i)}
-      else Map.prototype.set.call(kind==='imp'?imported:made,k,await decode(await v.arrayBuffer()))}catch(e){}}
-  showNames();listClips();draw()})();
 </script>
 </body>
 </html>
